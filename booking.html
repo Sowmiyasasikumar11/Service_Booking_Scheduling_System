@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyHub - Book Appointment</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header" style="text-align: center; padding: 20px;">
+            <h1>✨ BeautyHub ✨</h1>
+            <p>Book Your Beauty Appointment</p>
+        </header>
+
+        <main class="main-content">
+            <section class="booking-section" style="grid-column: 1 / -1; max-width: 600px; margin: 0 auto;">
+                <h2>Book Appointment</h2>
+                <form id="bookingForm">
+                    <input type="text" id="name" placeholder="Name" required>
+                    <input type="tel" id="phone" placeholder="Phone" required>
+                    <select id="service" required>
+                        <option value="">Select Service</option>
+                        <option value="haircut">Hair Cut & Style</option>
+                        <option value="facial">Facial Treatment</option>
+                        <option value="manicure">Manicure & Pedicure</option>
+                        <option value="makeup">Bridal Makeup</option>
+                    </select>
+                    <input type="date" id="date" required>
+                    <div id="timeSlots"></div>
+                    <button type="submit">Book Now</button>
+                </form>
+                <div id="message"></div>
+                <button onclick="logout()" style="margin-top: 20px; background: #dc3545;">Logout</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="simple-booking.js"></script>
+</body>
+</html>

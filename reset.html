@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reset BeautyHub</title>
+</head>
+<body>
+    <h1>Resetting...</h1>
+    <script>
+        localStorage.clear();
+        localStorage.setItem('users', JSON.stringify([
+            { username: 'Sowmi', password: '1234', role: 'admin', name: 'Admin' }
+        ]));
+        alert('Reset complete! Admin: Sowmi / 1234');
+        window.location.href = 'simple-login.html';
+    </script>
+</body>
+</html>

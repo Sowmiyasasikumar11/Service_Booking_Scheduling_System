@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyHub - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>✨ BeautyHub - Admin Dashboard ✨</h1>
+            <p>Manage all bookings and appointments</p>
+            <button onclick="logout()" style="position: absolute; top: 20px; right: 20px;">Logout</button>
+        </header>
+
+        <main class="main-content">
+            <section class="schedule-section" style="grid-column: 1 / -1;">
+                <h2>All Appointments</h2>
+                <button id="refreshBtn">Refresh</button>
+                <div id="appointmentsList"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

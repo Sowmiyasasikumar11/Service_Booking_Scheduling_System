@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyHub - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header" style="text-align: center; padding: 20px;">
+            <h1>✨ BeautyHub - Admin Dashboard ✨</h1>
+            <p>Manage All Bookings</p>
+        </header>
+
+        <main class="main-content">
+            <section class="schedule-section" style="grid-column: 1 / -1;">
+                <h2>All Appointments</h2>
+                <button onclick="loadAppointments()">Refresh</button>
+                <div id="appointmentsList"></div>
+                <button onclick="logout()" style="margin-top: 20px; background: #dc3545;">Logout</button>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (!user || user.role !== 'admin') {
+            window.location.href = 'simple-login.html';
+        }
+
+        function loadAppointments() {
+            const now = new Date();
+            const today = now.toISOString().split('T')[0];
+            const currentTime = now.getHours() * 60 + now.getMinutes();
+            const cutoffTime = 14 * 60; // 2:00 PM in minutes
+            
+            let bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+            
+            // Remove past appointments and today's appointments after 2 PM
+            bookings = bookings.filter(b => {
+                if (b.date < today) return false; // Remove past dates
+                if (b.date === today && currentTime >= cutoffTime) return false; // Remove today after 2 PM
+                return true;
+            });
+            
+            localStorage.setItem('bookings', JSON.stringify(bookings));
+
+            const container = document.getElementById('appointmentsList');
+
+            if (bookings.length === 0) {
+                container.innerHTML = '<p>No appointments</p>';
+                return;
+            }
+
+            container.innerHTML = bookings
+                .sort((a, b) => new Date(a.date + ' ' + a.time) - new Date(b.date + ' ' + b.time))
+                .map(apt => `
+                    <div class="appointment-item">
+                        <strong>${apt.date} at ${apt.time}</strong><br>
+                        ${apt.name} | ${apt.service}<br>
+                        <small>${apt.phone}</small>
+                    </div>
+                `).join('');
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'simple-login.html';
+        }
+
+        loadAppointments();
+    </script>
+</body>
+</html>

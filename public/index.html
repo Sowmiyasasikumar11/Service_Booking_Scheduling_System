@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyHub - Full Stack Booking System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>✨ BeautyHub ✨</h1>
+            <p>Full Stack Beauty Booking Solution with MongoDB</p>
+            <button onclick="logout()" style="position: absolute; top: 20px; right: 20px; padding: 8px 15px; background: white; color: #d63384; border: none; border-radius: 5px; cursor: pointer;">Logout</button>
+        </header>
+
+        <main class="main-content">
+            <section class="booking-section">
+                <h2>Book Appointment</h2>
+                <form id="bookingForm">
+                    <input type="text" id="name" placeholder="Name" required>
+                    <input type="tel" id="phone" placeholder="Phone" required>
+                    <select id="service" required>
+                        <option value="">Select Service</option>
+                        <option value="haircut">Hair Cut & Style</option>
+                        <option value="facial">Facial Treatment</option>
+                        <option value="manicure">Manicure & Pedicure</option>
+                        <option value="makeup">Bridal Makeup</option>
+                    </select>
+                    <input type="date" id="date" required>
+                    <div id="timeSlots"></div>
+                    <button type="submit">Book Now</button>
+                </form>
+                <div id="message"></div>
+            </section>
+
+            <section class="schedule-section">
+                <h2>Appointments</h2>
+                <button id="toggleBtn">View All</button>
+                <div id="appointmentsList"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
