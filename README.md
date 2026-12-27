@@ -1,4 +1,4 @@
-# BeautyHub - Full Stack Booking System with MongoDB
+# Service Booking & Scheduling System with MongoDB
 
 ## 🏗️ Full Stack Architecture
 
